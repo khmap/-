@@ -13,7 +13,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#090d16;color:#fff}
 .box input{width:100%;padding:11px;border-radius:10px;border:1px solid #3f3f46;background:#22252c;color:#fff;font-size:16px;text-align:center;margin:12px 0;outline:none}
 .btn{display:block;width:100%;padding:11px;border-radius:10px;border:none;font-weight:700;font-size:13px;color:#fff;cursor:pointer;margin-bottom:6px}
 .b-blue{background:#dc2626}.b-dark{background:#272a32}
-.top-hud{position:fixed;top:12px;left:50%;transform:translatex(-50%);z-index:1000;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:96vw}
+.top-hud{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:96vw}
 .hud-pill{background:rgba(18,20,26,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);padding:7px 13px;border-radius:24px;display:flex;align-items:center;gap:9px;box-shadow:0 6px 24px rgba(0,0,0,.75);font-size:12.5px;font-weight:700;white-space:nowrap}
 .dot-green{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
 .hud-sep{width:1px;height:14px;background:rgba(255,255,255,.15)}
@@ -55,7 +55,7 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
   <div class="box">
     <h2>вхід адміністратора</h2>
     <p style="font-size:12px;color:#a1a1aa;margin-top:6px">3 невірні паролі — блок на 2 дні</p>
-    <input type="password" id="pin" placeholder="пароль" onkeydown="if(event.key==='enter')goadmin()">
+    <input type="text" id="pin" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="пароль" onkeydown="if(event.key==='Enter')goadmin()">
     <button type="button" class="btn b-blue" onclick="goadmin()">увійти</button>
     <button type="button" class="btn b-dark" onclick="closeauth()">скасувати</button>
     <div id="err" style="color:#f87171;font-size:12px;display:none;margin-top:6px">невірний пароль!</div>
@@ -111,27 +111,27 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
   'use strict';
 
   const nsurl = ['http:', '', 'www.w3.org', '2000', 'svg'].join('/');
-  const svgdef = document.createelementns(nsurl, 'svg');
-  svgdef.setattribute('width', '0');
-  svgdef.setattribute('height', '0');
-  svgdef.style.csstext = 'position:absolute;pointer-events:none';
-  svgdef.innerhtml = '<defs><pattern id="tothatchpattern" width="7" height="7" patterntransform="rotate(45 0 0)" patternunits="userspaceonuse"><rect width="7" height="7" fill="#64748b" fill-opacity="0.24"/><line x1="0" y1="0" x2="0" y2="7" stroke="#94a3b8" stroke-width="2.2" stroke-opacity="0.52"/></pattern></defs>';
+  const svgdef = document.createElementNS(nsurl, 'svg');
+  svgdef.setAttribute('width', '0');
+  svgdef.setAttribute('height', '0');
+  svgdef.style.cssText = 'position:absolute;pointer-events:none';
+  svgdef.innerHTML = '<defs><pattern id="tothatchpattern" width="7" height="7" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#64748b" fill-opacity="0.24"/><line x1="0" y1="0" x2="0" y2="7" stroke="#94a3b8" stroke-width="2.2" stroke-opacity="0.52"/></pattern></defs>';
   document.body.prepend(svgdef);
 
   const safels = {
-    get: k => { try { return localstorage.getitem(k); } catch(e) { return null; } },
-    set: (k, v) => { try { localstorage.setitem(k, v); } catch(e) {} },
-    del: k => { try { localstorage.removeitem(k); } catch(e) {} }
+    get: k => { try { return localStorage.getItem(k); } catch(e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} },
+    del: k => { try { localStorage.removeItem(k); } catch(e) {} }
   };
 
   const admin_pass = 'vova1v22v11';
-  const dev_trust = 'rad_master_owner_v30';
-  const ban_key = 'rad_sec_ban_until_v30';
-  const snap_key = 'rad_last_snapshot_v30';
+  const dev_trust = 'rad_master_owner_v32';
+  const ban_key = 'rad_sec_ban_until_v32';
+  const snap_key = 'rad_last_snapshot_v32';
   const rev = s => s.split('').reverse().join('');
 
   const _0x = {
-    ch: 'radar_kh_v30_8in7s_lock_914205/live',
+    ch: 'radar_kh_v32_8in7s_lock_884120/live',
     mq: rev('ttqm/4888:moc.qmevih.rekorb//:ssw'),
     lf_css: rev('ssc.telfael/tsid/4.9.1@telfael/moc.gkpnu//:sptth'),
     lf_js: rev('sj.telfael/tsid/4.9.1@telfael/moc.gkpnu//:sptth'),
@@ -144,56 +144,56 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
   let fails = 0, clicktimestamps = [], threatstarttime = null, lastsyncts = 0;
 
   function formatduration(ms) {
-    const totalsec = math.max(0, math.floor(ms / 1000));
-    return string(math.floor(totalsec / 60)).padstart(2, '0') + ':' + string(totalsec % 60).padstart(2, '0');
+    const totalsec = Math.max(0, Math.floor(ms / 1000));
+    return String(Math.floor(totalsec / 60)).padStart(2, '0') + ':' + String(totalsec % 60).padStart(2, '0');
   }
 
-  setinterval(() => {
-    const clockel = document.getelementbyid('liveclock');
-    if (clockel) clockel.textcontent = new date().tolocaletimestring('uk-ua', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    const timerwrap = document.getelementbyid('alarmtimerwrap');
-    const timerel = document.getelementbyid('alarmtimer');
+  setInterval(() => {
+    const clockel = document.getElementById('liveclock');
+    if (clockel) clockel.textContent = new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const timerwrap = document.getElementById('alarmtimerwrap');
+    const timerel = document.getElementById('alarmtimer');
     if (threatstarttime && timerwrap && timerel) {
-      timerwrap.classlist.remove('hide');
-      timerel.textcontent = formatduration(date.now() - threatstarttime);
+      timerwrap.classList.remove('hide');
+      timerel.textContent = formatduration(Date.now() - threatstarttime);
     } else if (timerwrap) {
-      timerwrap.classlist.add('hide');
+      timerwrap.classList.add('hide');
     }
   }, 1000);
 
   async function sha256(str) {
     try {
       if (window.crypto && window.crypto.subtle) {
-        const buf = await crypto.subtle.digest('sha-256', new textencoder().encode(str));
-        return array.from(new uint8array(buf)).map(b => b.tostring(16).padstart(2, '0')).join('');
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
       }
     } catch(e) {}
     let h = 2166136261;
     for (let i = 0; i < str.length; i++) {
-      h ^= str.charcodeat(i);
-      h = math.imul(h, 16777619);
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
     }
-    return (h >>> 0).tostring(16).padstart(8, '0');
+    return (h >>> 0).toString(16).padStart(8, '0');
   }
 
   function triggerban(reason) {
-    const until = date.now() + 172800000;
-    safels.set(ban_key, string(until));
+    const until = Date.now() + 172800000;
+    safels.set(ban_key, String(until));
     safels.del(dev_trust);
     try { document.cookie = ban_key + '=' + until + '; max-age=172800; path=/'; } catch(e) {}
-    document.body.innerhtml = '<div style="position:fixed;inset:0;background:#090d16;color:#ef4444;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:sans-serif;z-index:999999;"><h1>доступ заблоковано на 2 дні</h1><p style="color:#cbd5e1;margin-top:10px;">' + reason + '</p></div>';
-    throw new error('security_lock');
+    document.body.innerHTML = '<div style="position:fixed;inset:0;background:#090d16;color:#ef4444;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:sans-serif;z-index:999999;"><h1>доступ заблоковано на 2 дні</h1><p style="color:#cbd5e1;margin-top:10px;">' + reason + '</p></div>';
+    throw new Error('security_lock');
   }
 
   (function checkban() {
-    const lsban = number(safels.get(ban_key) || 0);
+    const lsban = Number(safels.get(ban_key) || 0);
     let ckban = 0;
-    try { const m = document.cookie.match(new regexp(ban_key + '=(\\d+)')); ckban = m ? number(m[1]) : 0; } catch(e) {}
-    if (math.max(lsban, ckban) > date.now()) triggerban('пристрій у чорному списку');
+    try { const m = document.cookie.match(new RegExp(ban_key + '=(\\d+)')); ckban = m ? Number(m[1]) : 0; } catch(e) {}
+    if (Math.max(lsban, ckban) > Date.now()) triggerban('пристрій у чорному списку');
   })();
 
   function checkspamprotection() {
-    const now = date.now();
+    const now = Date.now();
     clicktimestamps.push(now);
     clicktimestamps = clicktimestamps.filter(t => now - t <= 7000);
     if (clicktimestamps.length >= 8) {
@@ -204,14 +204,14 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
     return true;
   }
 
-  const s_op = '<' + 'svg viewbox="0 0 40 40" width="36" height="36">';
+  const s_op = '<' + 'svg viewBox="0 0 40 40" width="36" height="36">';
   const s_cl = '<' + '/svg>';
   const icons = {
     shahed:  s_op + '<polygon points="20,3 35,32 20,26 5,32" fill="#27272a" stroke="#f4f4f5" stroke-width="1.2"/><polygon points="20,3 22,26 20,29 18,26" fill="#52525b"/>' + s_cl,
     geran3:  s_op + '<polygon points="18,28 20,38 22,28" fill="#38bdf8"/><polygon points="20,3 35,31 20,26 5,31" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>' + s_cl,
     molniya: s_op + '<rect x="18.5" y="5" width="3" height="28" rx="1.5" fill="#e4e4e7"/><rect x="4" y="13" width="32" height="5.5" rx="1" fill="#f4f4f5"/><rect x="11" y="29" width="18" height="3.5" rx="1" fill="#e4e4e7"/>' + s_cl,
     lancet:  s_op + '<rect x="18.5" y="4" width="3" height="31" rx="1.5" fill="#94a3b8"/><polygon points="6,12 34,21 33,23.5 5,14.5" fill="#cbd5e1"/><polygon points="34,12 6,21 7,23.5 35,14.5" fill="#f1f5f9"/>' + s_cl,
-    kab:     s_op + '<path d="m16,9 c16,4 24,4 24,9 l24,26 l16,26 z" fill="#9ca3af" stroke="#e2e8f0" stroke-width="0.9"/><polygon points="6,15 34,15 31,19 9,19" fill="#d1d5db"/>' + s_cl
+    kab:     s_op + '<path d="M16,9 C16,4 24,4 24,9 L24,26 L16,26 Z" fill="#9ca3af" stroke="#e2e8f0" stroke-width="0.9"/><polygon points="6,15 34,15 31,19 9,19" fill="#d1d5db"/>' + s_cl
   };
 
   const sp = {
@@ -229,48 +229,48 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
 
   function steptarget(t, dtsec) {
     if (t.static || !t.s || dtsec <= 0) return;
-    let r = t.deg * math.pi / 180, km = (t.s / 3600) * dtsec;
-    t.lat += (km / 111.32) * math.cos(r);
-    t.lng += (km / (111.32 * math.cos(t.lat * math.pi / 180))) * math.sin(r);
+    let r = t.deg * Math.PI / 180, km = (t.s / 3600) * dtsec;
+    t.lat += (km / 111.32) * Math.cos(r);
+    t.lng += (km / (111.32 * Math.cos(t.lat * Math.PI / 180))) * Math.sin(r);
     if (!t.path) t.path = [];
     t.path.push([t.lat, t.lng]);
     if (t.path.length > 90) t.path.shift();
   }
 
   function savesnapshottols(payloadobj) {
-    safels.set(snap_key, json.stringify(payloadobj));
+    safels.set(snap_key, JSON.stringify(payloadobj));
   }
 
   function loadsnapshotfromls() {
     try {
       const raw = safels.get(snap_key);
       if (!raw) return;
-      const d = json.parse(raw);
-      if (!d || !array.isarray(d.trg)) return;
-      const elapsedsec = d.ts ? math.min(3600, math.max(0, (date.now() - d.ts) / 1000)) : 0;
-      const items = json.parse(json.stringify(d.trg));
-      if (elapsedsec > 1) items.foreach(item => steptarget(item, elapsedsec));
+      const d = JSON.parse(raw);
+      if (!d || !Array.isArray(d.trg)) return;
+      const elapsedsec = d.ts ? Math.min(3600, Math.max(0, (Date.now() - d.ts) / 1000)) : 0;
+      const items = JSON.parse(JSON.stringify(d.trg));
+      if (elapsedsec > 1) items.forEach(item => steptarget(item, elapsedsec));
       trg = items;
-      threatstarttime = d.tstart || (trg.length ? date.now() : null);
+      threatstarttime = d.tstart || (trg.length ? Date.now() : null);
     } catch(e) {}
   }
 
   loadsnapshotfromls();
     function syncthemebtn() {
-    const btn = document.getelementbyid('themebtn');
-    if (btn) btn.textcontent = isdarktheme ? '☀️' : '🌙';
+    const btn = document.getElementById('themebtn');
+    if (btn) btn.textContent = isdarktheme ? '☀️' : '🌙';
   }
 
   function applymaptheme() {
     if (!map || !tilelayer) return;
-    const container = map.getcontainer();
-    const pane = map.getpanes && map.getpanes().tilepane;
+    const container = map.getContainer();
+    const pane = map.getPanes && map.getPanes().tilePane;
     if (isdarktheme) {
-      tilelayer.seturl(darkfallbackactive ? _0x.tile_light : _0x.tile_dark);
+      tilelayer.setUrl(darkfallbackactive ? _0x.tile_light : _0x.tile_dark);
       if (pane) pane.style.filter = darkfallbackactive ? 'invert(100%) hue-rotate(180deg) brightness(0.85) contrast(1.1)' : 'none';
       if (container) container.style.background = '#070b12';
     } else {
-      tilelayer.seturl(_0x.tile_light);
+      tilelayer.setUrl(_0x.tile_light);
       if (pane) pane.style.filter = 'none';
       if (container) container.style.background = '#e2e8f0';
     }
@@ -287,19 +287,19 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
 
   window.toggletot = function() {
     if (!map || !totlayer) return;
-    const btn = document.getelementbyid('totbtn');
+    const btn = document.getElementById('totbtn');
     if (totvisible) {
-      map.removelayer(totlayer); totvisible = false;
+      map.removeLayer(totlayer); totvisible = false;
       btn.style.background = '#23262e'; btn.style.color = '#a1a1aa';
     } else {
-      totlayer.addto(map); totlayer.bringtoback(); totvisible = true;
+      totlayer.addTo(map); totlayer.bringToBack(); totvisible = true;
       btn.style.background = '#3f3f46'; btn.style.color = '#f4f4f5';
     }
   };
 
   function initoccupiedlayer() {
     if (!map) return;
-    const totstyle = { color: '#64748b', weight: 1.5, opacity: 0.9, fillcolor: '#64748b', fillopacity: 0.3, classname: 'tot-hatch-fill', interactive: false };
+    const totstyle = { color: '#64748b', weight: 1.5, opacity: 0.9, fillColor: '#64748b', fillOpacity: 0.3, className: 'tot-hatch-fill', interactive: false };
     const geosources = [
       rev('nosj.detadpu_eniltnorf/niam/sdaeh/sfer/yliad-tnorf-nainiarku-ossur/edocenilgnol/moc.tnetnocresubuhtig.war//:sptth'),
       rev('nosj.detadpu_eniltnorf/niam/sdaeh/sfer/pam_etatspeed/moc.tnetnocresubuhtig.war//:sptth')
@@ -310,17 +310,17 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
           const r = await fetch(url, { cache: 'no-store' });
           if (!r.ok) continue;
           const data = await r.json();
-          if (data && array.isarray(data.features)) {
+          if (data && Array.isArray(data.features)) {
             const occ = data.features.filter(f => {
-              const p = json.stringify(f.properties || {}).tolowercase();
+              const p = JSON.stringify(f.properties || {}).toLowerCase();
               const g = (f.geometry && f.geometry.type) || '';
-              return g.includes('polygon') && !p.includes('liberated') && !p.includes('ukrainian') && !p.includes('contested');
+              return g.includes('Polygon') && !p.includes('liberated') && !p.includes('ukrainian') && !p.includes('contested');
             });
             if (occ.length > 0) data.features = occ;
           }
           if (map) {
-            totlayer = l.geojson(data, { style: totstyle, interactive: false }).addto(map);
-            totlayer.bringtoback();
+            totlayer = L.geoJSON(data, { style: totstyle, interactive: false }).addTo(map);
+            totlayer.bringToBack();
           }
           return;
         } catch (e) {}
@@ -329,17 +329,16 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
   }
 
   function buildgrid(){
-    const g=document.getelementbyid('uavgrid');
+    const g=document.getElementById('uavgrid');
     if(!g)return;
-    g.innerhtml='';
+    g.innerHTML='';
     for(let k in sp){
-      let s=sp[k], d=document.createelement('button');
+      let s=sp[k], d=document.createElement('button');
       d.type='button';
-      d.classnamestring = 't-btn'+(k===curtype?' act':'');
-      d.classname = 't-btn'+(k===curtype?' act':'');
-      d.innerhtml='<span>'+s.mini+'</span><span>'+s.n+'</span>';
+      d.className='t-btn'+(k===curtype?' act':'');
+      d.innerHTML='<span>'+s.mini+'</span><span>'+s.n+'</span>';
       d.onclick=()=>{ curtype=k; buildgrid(); addmode=true; updaddbtn(); };
-      g.appendchild(d);
+      g.appendChild(d);
     }
   }
   buildgrid();
@@ -348,71 +347,71 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
   window.toggleaddmode = function() {
     if (!adm) return;
     addmode = !addmode; aim = false;
-    document.getelementbyid('aimb').style.background = '#23262e';
+    document.getElementById('aimb').style.background = '#23262e';
     updaddbtn();
   };
 
   function updaddbtn() {
-    const b = document.getelementbyid('addmodebtn');
+    const b = document.getElementById('addmodebtn');
     if (b) b.style.background = addmode ? '#dc2626' : '#23262e';
   }
 
   window.goadmin = function(){
-    const raw = document.getelementbyid('pin').value.trim().tolowercase();
+    const raw = document.getElementById('pin').value.replace(/\s+/g, '').toLowerCase();
     if (raw === admin_pass) {
       fails = 0;
       adm = true;
       safels.set(dev_trust, '1');
-      document.getelementbyid('auth').classlist.add('hide');
+      document.getElementById('auth').classList.add('hide');
       upd();
       snd();
     } else {
       fails++;
-      const errel = document.getelementbyid('err');
-      errel.textcontent = 'невірний пароль! (' + fails + '/3)';
+      const errel = document.getElementById('err');
+      errel.textContent = 'невірний пароль! (' + fails + '/3)';
       errel.style.display = 'block';
       if (fails >= 3) triggerban('3 невірні спроби входу');
     }
   };
 
-  window.closeauth = () => document.getelementbyid('auth').classlist.add('hide');
+  window.closeauth = () => document.getElementById('auth').classList.add('hide');
   window.openauth = () => {
-    document.getelementbyid('err').style.display = 'none';
-    document.getelementbyid('pin').value = '';
-    document.getelementbyid('auth').classlist.remove('hide');
+    document.getElementById('err').style.display = 'none';
+    document.getElementById('pin').value = '';
+    document.getElementById('auth').classList.remove('hide');
   };
 
   function upd(){
-    document.getelementbyid('loginpill').classlist.toggle('hide', adm);
-    document.getelementbyid('admbox').classlist.toggle('hide', !adm);
+    document.getElementById('loginpill').classList.toggle('hide', adm);
+    document.getElementById('admbox').classList.toggle('hide', !adm);
     if (!adm) { sel = null; aim = false; }
     updselinfo(); ren(true);
   }
 
   function updselinfo() {
-    const tel = document.getelementbyid('seltitle'), cel = document.getelementbyid('selcourse'), sl = document.getelementbyid('degslider');
+    const tel = document.getElementById('seltitle'), cel = document.getElementById('selcourse'), sl = document.getElementById('degslider');
     const t = trg.find(x => x.id === sel);
     if (t && adm) {
       let spec = sp[t.k] || sp.shahed;
       if (t.static || spec.static) {
-        tel.textcontent = t.n + ' (на позиції)'; cel.textcontent = 'статус: стоїть на місці';
+        tel.textContent = t.n + ' (на позиції)'; cel.textContent = 'статус: стоїть на місці';
       } else {
-        tel.textcontent = t.n + ' (' + (spec.range || t.s) + ' км/ч)'; cel.textcontent = 'курс: ' + t.deg + '°'; sl.value = t.deg;
+        tel.textContent = t.n + ' (' + (spec.range || t.s) + ' км/ч)'; cel.textContent = 'курс: ' + t.deg + '°'; sl.value = t.deg;
       }
     } else {
-      tel.textcontent = 'ціль не вибрана'; cel.textcontent = 'курс: —';
+      tel.textContent = 'ціль не вибрана'; cel.textContent = 'курс: —';
     }
   }
 
   upd();
 
-  function addtag(t,a,cb){ let e=document.createelement(t); for(let k in a)e.setattribute(k,a[k]); if(cb)e.onload=cb; document.head.appendchild(e); }
+  function addtag(t,a,cb){ let e=document.createElement(t); for(let k in a)e.setAttribute(k,a[k]); if(cb)e.onload=cb; document.head.appendChild(e); }
 
   addtag('link',{rel:'stylesheet',href:_0x.lf_css});
   addtag('script',{src:_0x.lf_js},()=>{
-    if (typeof l === 'undefined') return;
-    map = l.map('map', { zoomcontrol: false }).setview([49.99, 36.23], 8);
-    tilelayer = l.tilelayer(isdarktheme ? _0x.tile_dark : _0x.tile_light, { maxzoom: 18, attribution: '© openstreetmap' }).addto(map);
+    if (typeof L === 'undefined') return;
+    map = L.map('map', { zoomControl: false }).setView([49.99, 36.23], 8);
+    tilelayer = L.tileLayer(isdarktheme ? _0x.tile_dark : _0x.tile_light, { maxZoom: 18, attribution: '© openstreetmap' }).addTo(map);
     tilelayer.on('tileerror', () => {
       if (isdarktheme && !darkfallbackactive) {
         darkfallbackactive = true;
@@ -429,22 +428,22 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
       if (aim && sel) {
         let t = trg.find(x => x.id === sel);
         if (t && !t.static) {
-          let dy = e.latlng.lat - t.lat, dx = (e.latlng.lng - t.lng) * math.cos(t.lat * math.pi / 180);
-          let a = math.atan2(dx, dy) * 180 / math.pi;
-          t.deg = math.round(a < 0 ? a + 360 : a);
+          let dy = e.latlng.lat - t.lat, dx = (e.latlng.lng - t.lng) * Math.cos(t.lat * Math.PI / 180);
+          let a = Math.atan2(dx, dy) * 180 / Math.PI;
+          t.deg = Math.round(a < 0 ? a + 360 : a);
         }
         aim = false;
-        document.getelementbyid('aimb').style.background = '#23262e';
+        document.getElementById('aimb').style.background = '#23262e';
         updselinfo(); snd(); ren(true);
         return;
       }
       if (addmode) {
         let k = curtype, s = sp[k];
-        if (!threatstarttime) threatstarttime = date.now();
+        if (!threatstarttime) threatstarttime = Date.now();
         let isstatic = !!s.static;
-        let curdeg = isstatic ? 0 : (parseint(document.getelementbyid('degslider').value) || 180);
+        let curdeg = isstatic ? 0 : (parseInt(document.getElementById('degslider').value) || 180);
         let newobj = {
-          id: date.now() + math.floor(math.random() * 999),
+          id: Date.now() + Math.floor(Math.random() * 999),
           k: k, n: s.n, s: s.s, c: s.c, i: s.i,
           glow: !!s.glow, redglow: !!s.redglow, static: isstatic,
           lat: e.latlng.lat, lng: e.latlng.lng, deg: curdeg,
@@ -464,16 +463,16 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
     cli.on('message', async (t, m) => {
       if (t === _0x.ch) {
         try {
-          let pkt = json.parse(m.tostring());
+          let pkt = JSON.parse(m.toString());
           if (!pkt.p || !pkt.s) return;
           if (pkt.s !== (await sha256(pkt.p + '::' + admin_pass))) return;
           if (!adm) {
-            let d = json.parse(pkt.p), incoming = d.trg || [];
-            let elapsedsec = d.ts ? math.min(300, math.max(0, (date.now() - d.ts) / 1000)) : 0;
-            if (elapsedsec > 1) incoming.foreach(item => steptarget(item, elapsedsec));
+            let d = JSON.parse(pkt.p), incoming = d.trg || [];
+            let elapsedsec = d.ts ? Math.min(300, Math.max(0, (Date.now() - d.ts) / 1000)) : 0;
+            if (elapsedsec > 1) incoming.forEach(item => steptarget(item, elapsedsec));
             trg = incoming;
-            threatstarttime = d.tstart || (trg.length ? (threatstarttime || date.now()) : null);
-            savesnapshottols({ trg, tstart: threatstarttime, ts: date.now() });
+            threatstarttime = d.tstart || (trg.length ? (threatstarttime || Date.now()) : null);
+            savesnapshottols({ trg, tstart: threatstarttime, ts: Date.now() });
             ren(true);
           }
         } catch(e) {}
@@ -484,14 +483,14 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
   async function snd(){
     if(adm){
       if (trg.length === 0) threatstarttime = null;
-      else if (!threatstarttime) threatstarttime = date.now();
-      lastsyncts = date.now();
+      else if (!threatstarttime) threatstarttime = Date.now();
+      lastsyncts = Date.now();
       const payloadobj = {trg, tstart: threatstarttime, ts: lastsyncts};
       savesnapshottols(payloadobj);
       if (cli && cli.connected) {
-        let p = json.stringify(payloadobj);
+        let p = JSON.stringify(payloadobj);
         let s = await sha256(p + '::' + admin_pass);
-        cli.publish(_0x.ch, json.stringify({p, s}), {retain:true});
+        cli.publish(_0x.ch, JSON.stringify({p, s}), {retain:true});
       }
     }
   }
@@ -504,8 +503,8 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
 
   window.setexactdeg = (degval) => {
     if(!adm)return;
-    let val = (number(degval) + 360) % 360;
-    document.getelementbyid('degslider').value = val;
+    let val = (Number(degval) + 360) % 360;
+    document.getElementById('degslider').value = val;
     let t = trg.find(x=>x.id===sel) || trg[trg.length-1];
     if(t && !t.static){ sel = t.id; t.deg = val; updselinfo(); snd(); ren(true); }
   };
@@ -514,7 +513,7 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
     if(!adm || !sel)return;
     let t = trg.find(x=>x.id===sel);
     if (t && t.static) return;
-    aim = !aim; document.getelementbyid('aimb').style.background = aim ? '#dc2626' : '#23262e';
+    aim = !aim; document.getElementById('aimb').style.background = aim ? '#dc2626' : '#23262e';
   };
 
   window.delone = () => {
@@ -526,68 +525,68 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
   let clearconfirm = false;
   window.clearall = () => {
     if(!adm || !trg.length) return;
-    const btn = document.getelementbyid('clearallbtn');
+    const btn = document.getElementById('clearallbtn');
     if (!clearconfirm) {
-      clearconfirm = true; btn.textcontent = 'точно?'; btn.style.background = '#7f1d1d';
-      settimeout(() => { clearconfirm = false; btn.textcontent = 'очистити'; btn.style.background = '#23262e'; }, 2500);
+      clearconfirm = true; btn.textContent = 'точно?'; btn.style.background = '#7f1d1d';
+      setTimeout(() => { clearconfirm = false; btn.textContent = 'очистити'; btn.style.background = '#23262e'; }, 2500);
       return;
     }
-    clearconfirm = false; btn.textcontent = 'очистити'; btn.style.background = '#23262e';
+    clearconfirm = false; btn.textContent = 'очистити'; btn.style.background = '#23262e';
     trg = []; sel = null; updselinfo(); snd(); ren(true);
   };
 
-  setinterval(()=>{
+  setInterval(()=>{
     if(!trg.length)return;
     let moved=false;
-    trg.foreach(t=>{ if(t.id!==dragid && !t.static && t.s){ moved=true; steptarget(t, 1); } });
-    if(moved){ if(adm && (date.now() - lastsyncts >= 15000)) snd(); ren(false); }
+    trg.forEach(t=>{ if(t.id!==dragid && !t.static && t.s){ moved=true; steptarget(t, 1); } });
+    if(moved){ if(adm && (Date.now() - lastsyncts >= 15000)) snd(); ren(false); }
   },1000);
 
   function makeicon(t){
     let svg = icons[t.i] || icons.shahed, spec = sp[t.k] || sp.shahed, isstatic = !!(t.static || spec.static);
-    let wrap = document.createelement('div');
-    wrap.style.csstext = 'display:flex;flex-direction:column;align-items:center';
+    let wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex;flex-direction:column;align-items:center';
     let cls = 'uav-icon' + (adm && t.id === sel ? ' sel' : (t.redglow || spec.redglow ? ' red-glow' : (t.glow || spec.glow ? ' cyan-glow' : '')));
-    let iconbox = document.createelement('div');
-    iconbox.classname = cls;
-    if (isstatic) iconbox.innerhtml = '<div class="static-ring"></div>' + svg;
-    else { iconbox.style.transform = 'rotate(' + t.deg + 'deg)'; iconbox.innerhtml = svg; }
-    let label = document.createelement('div');
-    label.classname = 'uav-tag';
-    label.style.borderleft = '3px solid ' + (t.c || spec.c || '#ef4444');
-    label.textcontent = isstatic ? (t.n + ' • ' + (spec.range || 'на позиції')) : (t.n + ' • ' + (spec.range || t.s) + ' км/ч');
-    wrap.appendchild(iconbox);
-    wrap.appendchild(label);
-    return l.divicon({ html: wrap.outerhtml, classname: '', iconsize: [110, 56], iconanchor: [55, 20] });
+    let iconbox = document.createElement('div');
+    iconbox.className = cls;
+    if (isstatic) iconbox.innerHTML = '<div class="static-ring"></div>' + svg;
+    else { iconbox.style.transform = 'rotate(' + t.deg + 'deg)'; iconbox.innerHTML = svg; }
+    let label = document.createElement('div');
+    label.className = 'uav-tag';
+    label.style.borderLeft = '3px solid ' + (t.c || spec.c || '#ef4444');
+    label.textContent = isstatic ? (t.n + ' • ' + (spec.range || 'на позиції')) : (t.n + ' • ' + (spec.range || t.s) + ' км/ч');
+    wrap.appendChild(iconbox);
+    wrap.appendChild(label);
+    return L.divIcon({ html: wrap.outerHTML, className: '', iconSize: [110, 56], iconAnchor: [55, 20] });
   }
 
   function ren(full){
-    const cel = document.getelementbyid('c1');
+    const cel = document.getElementById('c1');
     if (cel) {
-      cel.textcontent = trg.length;
-      cel.classlist.toggle('zero', trg.length === 0);
+      cel.textContent = trg.length;
+      cel.classList.toggle('zero', trg.length === 0);
     }
     if (!map) return;
-    let ids = new set(trg.map(x => string(x.id)));
+    let ids = new Set(trg.map(x => String(x.id)));
     for (let id in mrk) {
-      if (!ids.has(id)) { map.removelayer(mrk[id]); delete mrk[id]; }
+      if (!ids.has(id)) { map.removeLayer(mrk[id]); delete mrk[id]; }
     }
     for (let id in trk) {
-      if (!ids.has(id)) { map.removelayer(trk[id]); delete trk[id]; }
+      if (!ids.has(id)) { map.removeLayer(trk[id]); delete trk[id]; }
     }
-    trg.foreach(t => {
+    trg.forEach(t => {
       if (mrk[t.id]) {
-        mrk[t.id].setlatlng([t.lat, t.lng]);
-        if (full) mrk[t.id].seticon(makeicon(t));
+        mrk[t.id].setLatLng([t.lat, t.lng]);
+        if (full) mrk[t.id].setIcon(makeicon(t));
       } else {
-        let m = l.marker([t.lat, t.lng], { icon: makeicon(t), draggable: adm }).addto(map);
+        let m = L.marker([t.lat, t.lng], { icon: makeicon(t), draggable: adm }).addTo(map);
         m.on('click', (e) => {
-          l.domevent.stoppropagation(e);
+          L.DomEvent.stopPropagation(e);
           if (adm) { sel = t.id; updselinfo(); ren(true); }
         });
         m.on('dragstart', () => { dragid = t.id; sel = t.id; updselinfo(); });
         m.on('drag', (e) => {
-          let p = e.target.getlatlng();
+          let p = e.target.getLatLng();
           t.lat = p.lat; t.lng = p.lng;
         });
         m.on('dragend', () => {
@@ -598,8 +597,8 @@ path.tot-hatch-fill{fill:url(#tothatchpattern)!important;fill-opacity:1!importan
         mrk[t.id] = m;
       }
       if (t.path && t.path.length > 1) {
-        if (trk[t.id]) trk[t.id].setlatlngs(t.path);
-        else trk[t.id] = l.polyline(t.path, { color: t.c || '#ef4444', weight: 2, opacity: 0.65, dasharray: '4,6' }).addto(map);
+        if (trk[t.id]) trk[t.id].setLatLngs(t.path);
+        else trk[t.id] = L.polyline(t.path, { color: t.c || '#ef4444', weight: 2, opacity: 0.65, dashArray: '4,6' }).addTo(map);
       }
     });
   }
