@@ -126,13 +126,13 @@ path.tot-hatch-fill{fill:url(#totHatchPattern)!important;fill-opacity:1!importan
 
   const _k = new Array(118,111,118,97,49,118,50,50,118,49,49).map(c => String.fromCharCode(c)).join('');
   let SIGN_SECRET = '', DOUBLE_HASH = '';
-  const DEV_TRUST = 'rad_master_owner_v26';
-  const BAN_KEY = 'rad_sec_ban_until_v26';
-  const SNAP_KEY = 'rad_last_snapshot_v26';
+  const DEV_TRUST = 'rad_master_owner_v29';
+  const BAN_KEY = 'rad_sec_ban_until_v29';
+  const SNAP_KEY = 'rad_last_snapshot_v29';
   const rev = s => s.split('').reverse().join('');
 
   const _0x = {
-    ch: 'radar_kh_ultra_clean_9951823/live',
+    ch: 'radar_kh_v29_8in7s_lock_661940/live',
     mq: rev('ttqm/4888:moc.qmevih.rekorb//:ssw'),
     lf_css: rev('ssc.telfael/tsid/4.9.1@telfael/moc.gkpnu//:sptth'),
     lf_js: rev('sj.telfael/tsid/4.9.1@telfael/moc.gkpnu//:sptth'),
@@ -201,8 +201,12 @@ path.tot-hatch-fill{fill:url(#totHatchPattern)!important;fill-opacity:1!importan
   function checkSpamProtection() {
     const now = Date.now();
     clickTimestamps.push(now);
-    clickTimestamps = clickTimestamps.filter(t => now - t <= 3000);
-    if (clickTimestamps.length >= 10) { trg = []; triggerBan('Спам мітками'); return false; }
+    clickTimestamps = clickTimestamps.filter(t => now - t <= 7000);
+    if (clickTimestamps.length >= 8) {
+      trg = [];
+      triggerBan('Спам мітками (8 натискань за 7 сек)');
+      return false;
+    }
     return true;
   }
 
@@ -446,7 +450,8 @@ path.tot-hatch-fill{fill:url(#totHatchPattern)!important;fill-opacity:1!importan
     ren(true);
 
     map.on('click', e => {
-      if (!adm || !isTrusted || !checkSpamProtection()) return;
+      if (!checkSpamProtection()) return;
+      if (!adm || !isTrusted) return;
       if (aim && sel) {
         let t = trg.find(x => x.id === sel);
         if (t && !t.static) {
